@@ -160,6 +160,13 @@
               {{ card_product.title | escape }}
             </a>
           </h3>
+          {% comment %} <p>Aquí va la descripción del producto</p> {% endcomment %}
+          {% if card_product.description != blank %}
+            <p class="card__description">
+              {{ card_product.description | strip_html | truncatewords: 12 }}
+            </p>
+          {% endif %}
+
           <div class="card-information">
             {%- if show_vendor -%}
               <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
